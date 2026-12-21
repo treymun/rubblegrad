@@ -4,104 +4,215 @@
 <meta charset="utf-8">
 <title>Rubblegrad</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Rubblegrad is a real-time strategy game set in Stalingrad in the winter of 1942 and 1943. In development.">
+<meta name="description" content="Fight for every house in Stalingrad. Rubblegrad is a real-time strategy game where every soldier reacts on his own. In development.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://treymun.github.io/rubblegrad/">
 <meta property="og:title" content="Rubblegrad">
-<meta property="og:description" content="A real-time strategy game set in the ruins of Stalingrad. In development.">
+<meta property="og:description" content="Fight for every house in Stalingrad. A real-time strategy game in development.">
 <meta property="og:image" content="https://treymun.github.io/rubblegrad/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/icon.png">
-<meta name="theme-color" content="#11181d">
+<meta name="theme-color" content="#0e1419">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Saira:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light;--snow:#e9e6e1;--ink:#1b2226;--night:#11181d;--bone:#f6f3e6;--brick:#a83a28}
+:root{color-scheme:dark;--night:#0e1419;--steel:#17212a;--bone:#f6f3e6;--dim:#b9c0c2;--brick:#b23c28;--pad:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--snow);color:var(--ink);font:17px/1.55 Saira,"Segoe UI",Arial,sans-serif;overflow-x:clip}
-h2,h3{font-family:"Saira Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(34px,5vw,52px)}
-h3{font-size:27px}
-p{margin:12px 0 0;max-width:60ch}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--night);color:var(--bone);font:17px/1.6 Saira,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0}
+h2,h3{font-family:"Saira Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,76px)}
+h3{font-size:clamp(30px,3vw,42px)}
+p{color:var(--dim);max-width:56ch}
 img,video{display:block;width:100%;height:auto}
-.band{padding:clamp(44px,7vw,96px) max(5vw,18px)}
-.in{max-width:1240px;margin:0 auto}
-.dark{background:var(--night);color:var(--bone)}
-.hero{min-height:min(100svh,900px);display:flex;align-items:center;color:var(--bone);background:linear-gradient(90deg,#0c1216d9,#0c121640 55%,#0c121600),url(img/night.jpg) 72% 50%/cover #11181d}
-.hero .in{width:100%}
-.hero img{width:min(560px,100%)}
-.hero p{font-size:clamp(20px,2.4vw,26px);line-height:1.35;max-width:23em;margin-top:26px}
-.row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:28px}
-.btn{background:var(--brick);color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;min-height:48px}
-.btn:hover{background:#c04a36}
-a:focus-visible,video:focus-visible,.units:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #1b2226}
-video{background:#000;margin-top:26px;aspect-ratio:16/9}
-.cap{font-size:15px;opacity:.8;margin-top:10px}
-.pair{display:grid;grid-template-columns:7fr 5fr;gap:clamp(22px,4vw,60px);align-items:center;margin-top:clamp(34px,5vw,68px)}
-.pair.flip{grid-template-columns:5fr 7fr}
-.pair.flip div{order:-1}
-.pair img{aspect-ratio:16/10;object-fit:cover}
-.units{display:grid;grid-auto-flow:column;grid-auto-columns:min(360px,76vw);gap:14px;overflow-x:auto;margin-top:18px;padding-bottom:12px;scroll-snap-type:x proximity}
-figure{margin:0;scroll-snap-align:start}
-figcaption{font-weight:600;margin-top:8px}
-.side{margin-top:34px}
-@media(min-width:1000px){.units{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);overflow:visible}}
-.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,4vw,56px);margin-top:30px}
-ul{margin:12px 0 0;padding:0;list-style:none}
-li{padding:9px 0;border-top:1px solid #1b222633}
-footer{font-size:15px}
-footer img{width:220px;margin-bottom:18px}
-@media(max-width:760px){
- .hero{align-items:flex-start;padding-top:44px;min-height:92svh;background:linear-gradient(#11181d 38%,#11181d00 62%),url(img/night.jpg) 76% 100%/auto 66% no-repeat #11181d}
- .pair,.pair.flip,.plan{grid-template-columns:1fr}
- .pair.flip div{order:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+.in{max-width:1320px;margin:0 auto}
+.band{padding:clamp(64px,9vw,140px) var(--pad)}
+
+nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:28px;padding:10px var(--pad);min-height:60px;transition:background .3s}
+nav img{width:118px;opacity:0;transition:opacity .3s}
+nav a{color:var(--bone);text-decoration:none;font-weight:600;padding:9px 0}
+nav a:first-child{margin-right:auto}
+nav a:not(:first-child):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+nav.on{background:#0e1419f0}nav.on img{opacity:1}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:12px 28px;font-weight:600;font-size:18px;text-decoration:none;color:#fff;background:var(--brick);transition:background .15s}
+.btn:hover{background:#cb4a33}
+.btn.line{background:#0e141980;box-shadow:inset 0 0 0 2px #f6f3e699}
+.btn.line:hover{background:var(--bone);color:var(--night)}
+.btn svg{width:17px;height:19px;fill:currentColor}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:90px var(--pad) clamp(44px,8vh,96px);overflow:hidden}
+.art{position:absolute;inset:0;background:url(img/night.jpg) 72% 50%/cover;animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.09)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0e1419 0,#0e1419c0 22%,#0e141900 62%),linear-gradient(90deg,#0e1419b8,#0e141900 60%)}
+.hero .in{position:relative;z-index:1;width:100%}
+.hero h1 img{width:min(720px,100%)}
+.hero p{font-size:clamp(21px,2.3vw,29px);line-height:1.35;color:var(--bone);margin-top:26px;max-width:27em}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+
+.wide{position:relative;overflow:hidden;background:#000}
+.wide video{height:min(92svh,56.25vw);min-height:560px;object-fit:cover}
+.wide::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0e1419 0,#0e1419b0 24%,#0e141900 58%,#0e141900 80%,#0e1419);pointer-events:none}
+.wide div{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:clamp(32px,6vw,84px)}
+.wide p{color:var(--bone);font-size:clamp(18px,1.7vw,22px);margin-top:16px}
+
+.feat{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:clamp(24px,5vw,84px);align-items:center}
+.feat+.feat{margin-top:clamp(64px,9vw,136px)}
+.feat:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.feat:nth-child(even) video{order:1}
+.feat video{aspect-ratio:16/9;object-fit:cover;background:var(--steel)}
+.feat p{margin-top:16px;font-size:18px}
+.feat:nth-child(odd) video{margin-left:calc(var(--pad)*-1);width:calc(100% + var(--pad))}
+.feat:nth-child(even) video{width:calc(100% + var(--pad))}
+
+.army{background:var(--steel)}
+.tabs{display:flex;gap:30px;margin-top:26px}
+.tabs button{font:700 27px/1 "Saira Condensed","Arial Narrow",sans-serif;padding:12px 0;color:var(--dim);border-bottom:4px solid #0000}
+.tabs button[aria-selected=true]{color:var(--bone);border-color:var(--brick)}
+.unit{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);margin-top:22px;background:var(--night)}
+.unit>img{aspect-ratio:3/2;object-fit:cover;height:100%}
+.unit>div{padding:clamp(24px,3.4vw,56px);align-self:center}
+.unit p{margin-top:14px;font-size:18px}
+.unit b{display:block;margin-top:20px;font-weight:600;color:var(--bone)}
+.pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px}
+.pick button{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;font-weight:600;font-size:16px;line-height:1.25;color:var(--dim)}
+.pick img{aspect-ratio:3/2;object-fit:cover;margin-bottom:8px;opacity:.55;transition:opacity .15s}
+.pick button:hover img,.pick button[aria-pressed=true] img{opacity:1}
+.pick button[aria-pressed=true]{color:var(--bone)}
+.pick button[aria-pressed=true] img{box-shadow:0 5px 0 var(--brick)}
+
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:34px}
+.shots button{overflow:hidden;background:var(--steel)}
+.shots img{aspect-ratio:16/9;object-fit:cover;transition:transform .35s}
+.shots button:hover img{transform:scale(1.04)}
+
+.state{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,5vw,72px);margin-top:36px}
+ul{padding:0;list-style:none;margin-top:12px}
+li{padding:10px 0;border-top:1px solid #f6f3e626;color:var(--dim)}
+
+.last{position:relative;background:linear-gradient(#0e1419,#0e141970 45%,#0e1419),url(img/night.jpg) 60% 62%/cover;text-align:center}
+.last p{margin:16px auto 0;color:var(--bone);font-size:20px}
+.last .row{justify-content:center}
+footer{padding:34px var(--pad) 48px}
+footer p{font-size:15px;max-width:80ch}
+footer p+p{margin-top:8px}
+
+dialog{border:0;padding:0;margin:auto;background:none;color:var(--bone);width:min(96vw,calc((100svh - 150px)*16/9));max-width:none;max-height:none;overflow:visible}
+dialog::backdrop{background:#070a0df2}
+dialog video{background:#000;aspect-ratio:16/9}
+.x{position:absolute;right:0;top:-52px;height:48px;padding:0 4px;font-weight:600}
+.arrows{display:flex;justify-content:space-between;margin-top:6px}
+.arrows button{min-height:48px;padding:0 10px;font-weight:600}
+body:has(dialog[open]){overflow:hidden}
+
+@media(max-width:820px){
+ nav a:nth-child(n+3){display:none}
+ .art{background-position:76% 100%;background-size:auto 74%;background-repeat:no-repeat;inset:0 0 34%;background-position:74% 50%;background-size:cover}
+ .hero::after{background:linear-gradient(0deg,#0e1419 36%,#0e141900 66%)}
+ .btn{flex:1 1 100%}
+ .wide video{height:78svh}
+ .feat,.feat:nth-child(even),.unit,.state{grid-template-columns:minmax(0,1fr)}
+ .feat:nth-child(even) video{order:0}
+ .feat:nth-child(n) video{margin-inline:calc(var(--pad)*-1);width:calc(100% + var(--pad)*2)}
+ .pick{display:flex;overflow-x:auto;padding-bottom:12px;margin-right:calc(var(--pad)*-1);padding-right:var(--pad)}
+ .pick button{flex:0 0 128px;font-size:15px}
+ .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.art{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="hero band"><div class="in">
- <h1 style="margin:0"><img src="img/logo.png" alt="Rubblegrad" width="1200" height="475"></h1>
- <p>A real-time strategy game set in the ruins of Stalingrad, winter 1942 to 1943.</p>
- <div class="row"><a class="btn" href="#battle">Watch a battle</a><span>In development, not out yet</span></div>
+<nav id="nav"><a href="#top" aria-label="Rubblegrad, to the top"><img src="img/logo.png" alt="" width="1200" height="475"></a><a href="#battle">The game</a><a href="#armies">Armies</a><a href="#pictures">Pictures</a><a href="#progress">Progress</a></nav>
+<header class="hero" id="top"><div class="art"></div><div class="in">
+ <h1><img src="img/logo.png" alt="Rubblegrad" width="1200" height="475"></h1>
+ <p>Stalingrad, winter 1942. Lead your squads through the ruins and fight for every house.</p>
+ <div class="row"><button class="btn" data-trailer><svg viewBox="0 0 17 19" aria-hidden="true"><path d="M0 0l17 9.5L0 19z"/></svg>Watch the trailer</button><a class="btn line" href="#battle">See the game</a></div>
 </div></header>
 <main>
-<section class="band dark" id="battle"><div class="in">
- <h2>A fight in the street</h2>
- <video controls playsinline preload="none" poster="img/battle.jpg" src="img/battle.mp4"></video>
- <p class="cap">Filmed in the game, early development. 25 seconds, with sound.</p>
-</div></section>
+<section class="wide" id="battle">
+ <video muted loop playsinline preload="none" poster="img/battle_loop.jpg" data-src="img/battle_loop.mp4" aria-label="Tanks and infantry fighting around a red tram and ruined houses"></video>
+ <div><h2>The whole street is a battlefield</h2><p>Tanks push past the tram, shells hit the walls, and infantry fights from trench to trench. Everything here is filmed in the game.</p></div>
+</section>
 <section class="band"><div class="in">
- <h2>You give the order. They work out the rest.</h2>
- <div class="pair"><img src="img/squad.jpg" alt="Soviet soldiers running and firing across open snow beside a trench" loading="lazy" width="1920" height="1080"><div>
-  <h3>Squads that think for themselves</h3><p>Send a squad to a flag. On the way the men look for cover, drop when they are shot at, fire back and move on when it is safe. You lead the battle, not every single step.</p></div></div>
- <div class="pair flip"><img src="img/medic.jpg" alt="A soldier kneels beside a wounded man in the snow and treats him" loading="lazy" width="1400" height="788"><div>
-  <h3>The wounded are not left behind</h3><p>A man who is hit can still be saved. Others run to him, drag him out of the fire and bandage him. If they get there in time, he picks up his rifle and goes on.</p></div></div>
- <div class="pair"><img src="img/house.jpg" alt="A shell bursts at the wall of a ruined house held by German soldiers" loading="lazy" width="1920" height="1080"><div>
-  <h3>Every wall matters</h3><p>Hold a ruined house, a trench or a burnt-out wreck. Bring up a machine gun to pin the enemy, or a tank to blast him out. Five flags decide who wins.</p></div></div>
+ <article class="feat"><video muted loop playsinline preload="none" poster="img/squads.jpg" data-src="img/squads.mp4" aria-label="Two squads run over snow, throw themselves down and shoot back"></video>
+  <div><h3>You give the order. They fight it out.</h3><p>Send a squad across the snow. When the first shot falls they throw themselves down, shoot back, look for cover and push on when it is safe. You lead the battle, not every step.</p></div></article>
+ <article class="feat"><video muted loop playsinline preload="none" poster="img/rescue.jpg" data-src="img/rescue.mp4" aria-label="A soldier runs to a wounded man, treats him, and both go on"></video>
+  <div><h3>Nobody wants to be left behind</h3><p>A man who goes down is not always lost. Others run out to him, drag him away from the fire and bandage him. Reach him in time and he picks up his rifle again.</p></div></article>
+ <article class="feat"><video muted loop playsinline preload="none" poster="img/walls.jpg" data-src="img/walls.mp4" aria-label="A tank shell hits the wall of a house full of German soldiers"></video>
+  <div><h3>Take the house, then hold it</h3><p>Four walls can stop a whole attack. Fire from the windows, storm the rooms with grenades, blind the street with smoke, or bring up a tank.</p></div></article>
 </div></section>
-<section class="band dark"><div class="in">
- <h2>Two armies</h2>
- <div class="side"><h3>Soviet Union</h3><div class="units" tabindex="0" role="group" aria-label="Soviet units" data-s="soviet"></div></div>
- <div class="side"><h3>Germany</h3><div class="units" tabindex="0" role="group" aria-label="German units" data-s="german"></div></div>
+<section class="band army" id="armies"><div class="in">
+ <h2>Choose your side</h2>
+ <div class="tabs" role="tablist" aria-label="Army" id="tabs"><button role="tab" id="t-soviet" data-s="soviet" aria-controls="unit">Soviet Union</button><button role="tab" id="t-german" data-s="german" aria-controls="unit">Germany</button></div>
+ <div class="unit" id="unit" role="tabpanel" aria-live="polite"><img src="img/soviet_rifle.jpg" alt="Rifle squad" width="900" height="600"><div><h3>Rifle squad</h3><p>Nine men, and the only ones who really win ground.</p></div></div>
+ <div class="pick" id="pick"></div>
 </div></section>
-<section class="band"><div class="in">
+<section class="band" id="pictures"><div class="in"><h2>From the front</h2><div class="shots" id="shots"></div></div></section>
+<section class="band army" id="progress"><div class="in">
  <h2>Where the game stands</h2>
- <div class="plan">
-  <div><h3>Playable now</h3><ul><li>Full matches against the computer</li><li>Both armies, with tanks</li><li>Houses and trenches to fight in</li><li>Rescue and treatment of the wounded</li><li>Saving and loading</li></ul></div>
-  <div><h3>In the works</h3><ul><li>Better running and stopping</li><li>New sounds and voices</li><li>A much bigger map, 1.5 km across</li><li>Longer matches</li></ul></div>
+ <div class="state">
+  <div><h3>Playable now</h3><ul><li>Full matches against the computer</li><li>Both armies, with tanks</li><li>Fighting in houses and trenches</li><li>Rescuing the wounded</li><li>Saving and loading</li></ul></div>
+  <div><h3>In the works</h3><ul><li>Better running and stopping</li><li>Hundreds of new sounds and voices</li><li>A huge steelworks map, 1.5 km across</li><li>Longer battles</li></ul></div>
   <div><h3>Planned</h3><ul><li>Multiplayer</li><li>Artillery</li><li>Houses that break apart</li><li>More units</li></ul></div>
  </div>
 </div></section>
+<section class="band last"><div class="in">
+ <h2>The battle is coming</h2><p>Rubblegrad is not out yet. Watch the trailer, and send it to the friend you would want at your side.</p>
+ <div class="row"><button class="btn" data-trailer><svg viewBox="0 0 17 19" aria-hidden="true"><path d="M0 0l17 9.5L0 19z"/></svg>Watch the trailer</button><button class="btn line" id="share">Send it to a friend</button></div>
+</div></section>
 </main>
-<footer class="band dark"><div class="in">
- <img src="img/logo.png" alt="Rubblegrad" width="1200" height="475" loading="lazy">
- <p>Rubblegrad is a work in progress, made with s&amp;box. Everything shown here can still change.</p>
- <p>The game portrays a real battle in which a great many soldiers and civilians died. It takes no side and glorifies no one.</p>
- <p>AI tools were used to make parts of the game, including art, models, voices and code.</p>
+<footer><div class="in">
+ <p>Rubblegrad is a work in progress made with s&amp;box. Everything shown is from the game in development and can still change; some scenes were set up for filming.</p>
+ <p>The game portrays a real battle in which a great many soldiers and civilians died. It takes no side and glorifies no one. AI tools were used to make parts of the game, including art, models, voices, music and code.</p>
 </div></footer>
+<dialog id="film" aria-label="Trailer"><button class="x" data-close>Close</button><video controls playsinline preload="none" poster="img/trailer.jpg"></video></dialog>
+<dialog id="big" aria-label="Picture"><button class="x" data-close>Close</button><img alt="" width="1920" height="1080"><div class="arrows"><button data-go="-1">Previous</button><button data-go="1">Next</button></div></dialog>
 <script>
-{const N={rifle:'Rifle squad',mg:'Machine gun team',at:'Anti-tank rifle team',sniper:'Sniper team'},T={soviet:'T-34',german:'Panzer IV'};
-for(const u of document.querySelectorAll('.units')){const s=u.dataset.s;u.innerHTML=[...Object.entries(N),['tank',T[s]]].map(([k,n])=>`<figure><img src="img/${s}_${k}.jpg" alt="Painting: ${n}" loading="lazy" width="900" height="600"><figcaption>${n}</figcaption></figure>`).join('')}}
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const U={rifle:{n:'Rifle squad',soviet:['Nine men, and the ones who really win ground. Their submachine guns reach far and shoot fast, so get them close.','Mosin rifles, PPSh-41, DP-27'],german:['Nine men, and the ones who really win ground. Their light machine gun covers the rest while they move up.','Kar98k rifles, MP 40, MG 34']},
+mg:{n:'Machine gun team',soviet:['Five men and a gun on wheels. Once it is set up, few cross the street in front of it.','Maxim'],german:['Five men and a gun on a tripod that pins whole squads. Give it a long, clear street.','MG 34 on a tripod']},
+at:{n:'Anti-tank team',soviet:['Four men with two long rifles. They wait at the side of the road for a tank to show its flank.','PTRD'],german:['Four men with one long rifle and bundled charges, for when a tank comes too close.','PzB 39, bundled charges']},
+sniper:{n:'Sniper team',soviet:['Two men. They pick off gunners and leaders, fire two or three shots, and are gone.','Mosin with a scope'],german:['Two men. They pick off gunners and leaders, fire two or three shots, and are gone.','Kar98k with a scope']},
+tank:{n:'',soviet:['The faster of the two tanks. It keeps its front to the danger and backs out when it is in trouble.','T-34/76'],german:['It loads and fires a little faster. It stops at its best range instead of driving up to the target.','Panzer IV G']}};
+let side='soviet',unit='rifle';
+const name=(k,s)=>k=='tank'?U.tank[s][1]:U[k].n;
+const draw=()=>{const [t,g]=U[unit][side],b=$('#unit');
+ $('img',b).src=`img/${side}_${unit}.jpg`;$('img',b).alt='Painting: '+name(unit,side);$('h3',b).textContent=name(unit,side);
+ $('div',b).lastElementChild.tagName=='B'&&$('b',b).remove();$('p',b).textContent=t;
+ if(unit!='tank'){const x=document.createElement('b');x.textContent=g;$('div',b).append(x)}
+ $$('#tabs button').forEach(x=>{const on=x.dataset.s==side;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});b.setAttribute('aria-labelledby','t-'+side);
+ $$('#pick button').forEach(x=>{const k=x.dataset.k;x.setAttribute('aria-pressed',k==unit);$('img',x).src=`img/${side}_${k}.jpg`;$('span',x).textContent=name(k,side)})};
+$('#pick').innerHTML=Object.keys(U).map(k=>`<button data-k="${k}"><img alt="" src="img/soviet_${k}.jpg" width="900" height="600"><span></span></button>`).join('');
+$('#pick').onclick=e=>{const b=e.target.closest('button');if(b){unit=b.dataset.k;draw()}};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){side=b.dataset.s;draw()}};
+$('#tabs').onkeydown=e=>{if(/Arrow(Left|Right)/.test(e.key)){side=side=='soviet'?'german':'soviet';draw();$('#t-'+side).focus()}};
+draw();
+
+const P=['A tank fires past the red tram','Two squads flat in the snow, shooting back','A shell hits the wall of a held house','Smoke and shells between the flats and the tram','A soldier runs out to a wounded man','The street, the trench and the steelworks hall'];
+$('#shots').innerHTML=P.map((t,i)=>`<button data-i="${i}" aria-label="Enlarge: ${t}"><img src="img/shot_${i+1}_s.jpg" alt="${t}" loading="lazy" width="800" height="450"></button>`).join('');
+const big=$('#big');let at=0;const show=i=>{at=(i+P.length)%P.length;const m=$('img',big);m.src=`img/shot_${at+1}.jpg`;m.alt=P[at]};
+$('#shots').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);big.showModal()}};
+big.addEventListener('click',e=>{const g=e.target.dataset.go;if(g)show(at+ +g)});
+big.onkeydown=e=>{if(e.key=='ArrowLeft')show(at-1);if(e.key=='ArrowRight')show(at+1)};
+
+const film=$('#film'),fv=$('video',film);
+$$('[data-trailer]').forEach(b=>b.onclick=()=>{if(!fv.src)fv.src=innerWidth<900?'img/trailer_720.mp4':'img/trailer.mp4';film.showModal();fv.currentTime=0;fv.play().catch(()=>{})});
+film.onclose=()=>fv.pause();
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target==d||'close' in e.target.dataset)d.close()}));
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const see=new IntersectionObserver(l=>l.forEach(({target:v,isIntersecting:on})=>{if(!on)return v.pause();if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}),{rootMargin:'120px'});
+$$('video[data-src]').forEach(v=>{if(calm){v.src=v.dataset.src;v.controls=true}else see.observe(v)});
+
+const nav=$('#nav'),bar=()=>nav.classList.toggle('on',scrollY>innerHeight*.6);addEventListener('scroll',bar,{passive:true});bar();
+$('#share').onclick=async e=>{const b=e.currentTarget,d={title:'Rubblegrad',text:'Rubblegrad, a strategy game set in Stalingrad',url:'https://treymun.github.io/rubblegrad/'};
+ try{if(navigator.share)return await navigator.share(d);await navigator.clipboard.writeText(d.url);b.textContent='Link copied'}catch(x){if(x.name!='AbortError')b.textContent='treymun.github.io/rubblegrad'}};
+}
 </script>
 </body>
 </html>
