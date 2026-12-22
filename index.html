@@ -139,7 +139,7 @@ mask:url(img/torn.svg) top/100% 26px no-repeat,url(img/torn2.svg) bottom/100% 26
 .posters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.6vw,42px);margin-top:54px;align-items:start}
 .posters button{display:block;width:100%;box-shadow:0 2px 2px #000a,0 16px 30px #000a;transition:transform .25s}
 .posters button:hover{transform:scale(1.02)}
-.posters figure:nth-child(1){rotate:-1.6deg}.posters figure:nth-child(2){rotate:1.1deg;margin-top:46px}.posters figure:nth-child(3){rotate:-.6deg;margin-top:-10px}.posters figure:nth-child(4){rotate:1.9deg;margin-top:34px}
+.posters figure:nth-child(4n+1){rotate:-1.6deg}.posters figure:nth-child(4n+2){rotate:1.1deg;margin-top:40px}.posters figure:nth-child(4n+3){rotate:-.6deg;margin-top:-10px}.posters figure:nth-child(4n){rotate:1.9deg;margin-top:28px}.posters figure:nth-child(5){rotate:1.3deg}.posters figure:nth-child(6){rotate:-1.2deg}.posters figure:nth-child(8){rotate:-1.7deg}
 figcaption{font:25px/1.15 var(--hand);margin-top:16px;text-shadow:0 1px 5px #000}
 .signs{display:flex;flex-wrap:wrap;gap:30px clamp(36px,7vw,110px);align-items:flex-start;margin-top:64px}
 .signs figure{width:min(300px,42%)}.signs figure:nth-child(2){width:min(240px,38%);rotate:2deg}
@@ -263,7 +263,7 @@ body:has(dialog[open]){overflow:hidden}
 </div></section>
 
 <section class="band wall" id="walls"><div class="in">
- <h2>What still hangs on the walls</h2><p>Painted for the game in the style of the time. The weather has had a go at them.</p>
+ <h2>What still hangs on the walls</h2><p>One side pasted them up, then the other side took the house. Painted for the game in the style of the time.</p>
  <div class="posters" data-set="posters"></div>
  <div class="signs"><figure><img src="img/sign_volga.webp" alt="Shot-up blue enamel street sign" loading="lazy" width="560" height="216"><figcaption>Volga Street, or what is left of it</figcaption></figure><figure><img src="img/sign_halt.webp" alt="German wooden sign: Halt! Frontlinie" loading="lazy" width="460" height="276"><figcaption>Stop! Front line</figcaption></figure></div>
 </div></section>
@@ -341,7 +341,8 @@ $('#lines').innerHTML=[['quietthere','Over there. See them?','Da vorne. Siehst d
 
 /* pictures and posters */
 const S={shots:[['shot_1','Past the tram, gun first'],['shot_2','Down in the snow, shooting back'],['shot_3','The wall took that one'],['shot_4','Smoke between the flats'],['shot_5','He went out for him'],['shot_6','The street, the trench, the hall']],
-posters:[['p_step','Not one step back!'],['p_front','Everything for the front! Everything for victory!'],['p_city','We will not give up Stalingrad!'],['p_volga','We will hold Mother Volga!']]};
+posters:[['p_step','Not one step back!'],['p_front','Everything for the front! Everything for victory!'],['p_city','We will not give up Stalingrad!'],['p_volga','We will hold Mother Volga!'],
+['g_feind','Psst! The enemy is listening'],['g_raeder','Wheels must roll for victory!'],['g_warm','Warm things for the front!'],['g_post','Write soon! The front is waiting for post']]};
 $('[data-set=shots]').innerHTML=S.shots.map(([f,t],i)=>`<button data-i="${i}" aria-label="Enlarge: ${t}"><img src="img/${f}_s.jpg" alt="" loading="lazy" width="800" height="450"><span>${t}</span></button>`).join('');
 $('[data-set=posters]').innerHTML=S.posters.map(([f,t],i)=>`<figure><button data-i="${i}" aria-label="Enlarge the poster: ${t}"><img src="img/${f}.jpg" alt="" loading="lazy" width="900" height="1200"></button><figcaption>${t}</figcaption></figure>`).join('');
 const big=$('#big');let set='shots',at=0;const show=i=>{const P=S[set];at=(i+P.length)%P.length;const m=$('img',big);m.src=`img/${P[at][0]}.jpg`;m.alt=P[at][1]};
