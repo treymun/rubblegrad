@@ -127,11 +127,13 @@ b[lang=ru]{font-family:"PT Serif",Georgia,serif!important;letter-spacing:-.01em}
 /* the walls of the city */
 .wall{position:relative;padding:clamp(80px,10vw,160px) var(--pad);background:linear-gradient(var(--bg),#0000 16%,#0000 84%,var(--bg)),linear-gradient(#0009,#0009),url(img/brick.jpg) 50% 0/900px}
 .wall h2{max-width:13em}
-.posters{display:flex;justify-content:center;gap:clamp(10px,1.4vw,24px);margin-top:clamp(40px,5vw,76px)}
-.posters button{flex:1;box-shadow:0 2px 2px #000a,0 18px 34px #000c;transition:transform .25s}
-.posters button:nth-child(1){rotate:-1.7deg}.posters button:nth-child(2){rotate:.8deg;margin-top:34px}.posters button:nth-child(3){rotate:-.7deg;margin-top:-14px}.posters button:nth-child(4){rotate:1.8deg;margin-top:22px}
+.posters{display:flex;flex-wrap:wrap;justify-content:center;max-width:1500px;margin-inline:auto;gap:clamp(10px,1.4vw,24px);margin-top:clamp(40px,5vw,76px)}
+.posters button{flex:0 0 calc(33.33% - 24px);box-shadow:0 2px 2px #000a,0 18px 34px #000c;transition:transform .25s}
+.posters button:nth-child(1){rotate:-1.7deg}.posters button:nth-child(2){rotate:.8deg;margin-top:34px}.posters button:nth-child(3){rotate:-.7deg;margin-top:-14px}.posters button:nth-child(4){rotate:1.8deg;margin-top:22px}.posters button:nth-child(5){rotate:-1.2deg}.posters button:nth-child(6){rotate:.9deg;margin-top:30px}
 .wall{overflow:clip}
 .posters button:hover{transform:scale(1.025)}
+
+.works2{position:relative}
 
 /* photographs */
 .photos{padding:clamp(60px,8vw,130px) 0 clamp(80px,9vw,150px);position:relative;overflow:clip;background:linear-gradient(var(--bg),#0000 12%,#0000 88%,var(--bg)),url(img/metal.jpg) 0 0/620px}
@@ -171,7 +173,7 @@ mask:url(img/torn.svg) top/100% 26px no-repeat,url(img/torn2.svg) bottom/100% 26
 .last .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
 footer{padding:34px var(--pad) 48px;background:#0b0d0f;color:#c8c0af}
 footer p{font-size:15px;max-width:84ch}
-footer p+p{margin-top:8px}
+footer p+p{margin-top:8px}footer a{color:inherit}
 
 dialog{border:0;padding:0;margin:auto;background:none;color:var(--bone);max-width:none;max-height:none;overflow:visible}
 #film{width:min(96vw,calc((100svh - 130px)*16/9))}
@@ -199,7 +201,7 @@ body:has(dialog[open]){overflow:hidden}
  .map{width:100%}.map button{width:14%}.map button::after{border-width:4px}
  .slip{width:calc(100% - 26px);margin:-22px 0 0 26px;padding:26px 24px 26px 28px}
  .slip h2{font-size:33px}
- .film{--veil:linear-gradient(0deg,#07090b 34%,#07090b00 62%)}.film>video{height:68%}
+ .film{--veil:linear-gradient(0deg,#07090b 34%,#07090b00 62%)}.film>video{height:68%}.works{--veil:linear-gradient(0deg,var(--bg) 36%,#0000 58%)}.works>picture img{height:66%}
  .home{justify-content:flex-start;padding-top:100px;min-height:max(100svh,820px)}.home>picture img{object-position:50% 100%}
  .man{padding-bottom:128px;--veil:linear-gradient(0deg,var(--bg) 24%,#0000 68%)}
  .man>picture img{height:76%;object-position:50% 40%}
@@ -238,7 +240,7 @@ body:has(dialog[open]){overflow:hidden}
 </div></section>
 
 <div class="reel">
-<section class="full film"><video data-film="f_shell" muted loop playsinline preload="none" aria-label="Film from the game: tanks and infantry fight around a red tram and ruined houses"></video><div class="shade"><h2>Then the first shell comes in</h2><p>Tanks grind past the tram. Brick dust hangs over the snow, and nobody hears the order any more. All of this was filmed in the game.</p></div></section>
+<section class="full film"><video data-film="f_shell" muted loop playsinline preload="none" aria-label="Film from the game: a tank beside a trench is hit and burns"></video><div class="shade"><h2>Then the first shell comes in</h2><p>A tank stops beside the trench, one breath too long. Then it is only smoke, and nobody hears the order any more. All of this was filmed in the game.</p></div></section>
 <section class="full film"><video data-film="f_squad" muted loop playsinline preload="none" aria-label="Film from the game: two squads run over snow, throw themselves down and shoot back"></video><div class="shade"><h2>One shout, and nine men lie flat</h2><p>You point at a house. They do the rest: down when the first shot falls, behind anything that stops a bullet, up again when the gun goes quiet.</p><button class="shout" data-shout="machinegun"></button></div></section>
 <section class="full film"><video data-film="f_rescue" muted loop playsinline preload="none" aria-label="Film from the game: a soldier runs to a wounded man, treats him, and both go on"></video><div class="shade"><h2>The man in the snow is not dead yet</h2><p>He has less than two minutes. Somebody runs out, grabs him and drags him out of the fire. Reach him in time and he picks up his rifle again.</p><button class="shout" data-shout="drag"></button></div></section>
 <section class="full film"><video data-film="f_house" muted loop playsinline preload="none" aria-label="Film from the game: a tank shell hits the wall of a house full of soldiers"></video><div class="shade"><h2>Four walls can stop a whole attack</h2><p>So you take them room by room. A grenade through the door, smoke across the street, rifles at every window. Or you bring up the tank and let it argue with the bricks.</p><button class="shout" data-shout="clear"></button></div></section>
@@ -246,11 +248,15 @@ body:has(dialog[open]){overflow:hidden}
 
 <section class="men" aria-label="Your men"><div class="rank" id="rank" tabindex="0"></div><div class="call" id="call"></div></section>
 
+<section class="full works drift"><picture data-pic="works"></picture><div class="shade"><h2 data-t="worksH"></h2><p data-t="worksP"></p></div></section>
+
+<section class="full film works2"><video data-film="f_works" muted loop playsinline preload="none" aria-label="Film from the game: the camera flies over a snowbound town towards a ruined steelworks with tall chimneys"></video><div class="shade"><h2>One and a half kilometres of this</h2><p>Villages and trenches lie in the open snow. Behind them stand the flats and the old town, and in the middle the long halls with their chimneys. Many of the houses can be entered, and most of them already have been.</p></div></section>
+
 <section class="full cellar"><picture data-pic="cellar"></picture><div><h2 class="shade" data-t="cellarH"></h2><p class="shade" data-t="cellarP"></p><ul class="lines shade" id="lines"></ul></div></section>
 
 <section class="wall"><h2 class="shade" data-t="wallH"></h2><div class="posters" id="posters"></div></section>
 
-<section class="photos"><h2>Pictures from the street</h2></section>
+<section class="photos"><h2>Pictures from the front</h2></section>
 
 <section class="full home drift"><picture data-pic="gone"></picture><div><div class="sheet"><p class="own" data-t="letter"></p><p class="en">Dear mother. Don’t worry about me. It is quiet here. Just cold. I’ll be home soon.</p><button class="btn" data-say="letter"><svg class="horn" aria-hidden="true"><use href="#h"/></svg>Hear him read it</button></div></div></section>
 
@@ -258,8 +264,8 @@ body:has(dialog[open]){overflow:hidden}
 
 <section class="report"><h2>Situation report</h2><p>Rubblegrad is not out yet. This is the ground we hold, and the ground we don’t.</p>
  <div class="state">
-  <div><h3>Taken</h3><ul><li>Whole battles against the computer</li><li>Both armies, with tanks</li><li>Fighting in houses and trenches</li><li>Wounded men who can be saved</li><li>Saving and loading</li></ul></div>
-  <div><h3>Under attack</h3><ul><li>Better running, stopping and kneeling</li><li>Hundreds of new sounds and voices</li><li>A steelworks map, 1.5 km across</li><li>Longer battles</li></ul></div>
+  <div><h3>Taken</h3><ul><li>Whole battles against the computer</li><li>Both armies, with tanks</li><li>Two battlefields: the street, and a steelworks 1.5 km across</li><li>Fighting in houses and trenches</li><li>New ways to run, stand, kneel, lie and climb</li><li>Hundreds of sounds, and voices in Russian and German</li><li>Wounded men, carried off on stretchers</li><li>Saving and loading</li></ul></div>
+  <div><h3>Under attack</h3><ul><li>Squads that spread out and think for themselves</li><li>Machine gun crews that really work their gun</li><li>A fairer fight for both sides of the street</li></ul></div>
   <div><h3>Still ahead</h3><ul><li>Multiplayer</li><li>Artillery, and houses that break apart</li><li>Trenches your men dig themselves</li><li>Night battles under flares</li></ul></div>
  </div></section>
 
@@ -268,6 +274,7 @@ body:has(dialog[open]){overflow:hidden}
 <footer>
  <p>Rubblegrad is a work in progress made with s&amp;box. Films and pictures of the street are from the game in development and can still change; some scenes were set up for filming. Paintings, maps, posters and the letter are made for the game.</p>
  <p>The game portrays a real battle in which a great many soldiers and civilians died. It takes no side and glorifies no one. AI tools were used to make parts of the game, including art, models, voices, music and code.</p>
+ <p>Some models were made after photographs from Wikimedia Commons, changed by us. T-34: Msgevans00 (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). BA-64: Валерий Дед (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Panzer IV: Bukvoed, Opel Blitz: Ciell (<a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>). Maxim: Thomas Quine, Sd.Kfz. 251: Simon Q, ZIS-5 and Katyusha: Guðmundur D. Haraldsson (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>).</p>
 </footer>
 <dialog id="film" aria-label="Trailer"><button class="x" data-close>Close</button><video controls playsinline preload="none" poster="img/trailer.jpg"></video></dialog>
 <dialog id="big" aria-label="Picture"><button class="x" data-close>Close</button><img alt=""><p></p><div class="arrows"><button data-go="-1">Previous</button><button data-go="1">Next</button></div></dialog>
@@ -281,26 +288,28 @@ let side='soviet';
 /* everything that is different on the two sides of the wall */
 const D={
 soviet:{lang:'ru',other:'german',cross:'Cross to the German side',
- come:'Painting: a long line of soldiers crosses the frozen Volga towards the burning city',table:'',cellar:'Painting: two Red Army men at a stove in an aid post, wounded men on stretchers behind them',gone:'Painting: a fur hat on an ammunition box in the snow, a rifle leaning on the wall',
+ come:'Painting: a long line of soldiers crosses the frozen Volga towards the burning city',table:'',works:'Painting: Red Army men with a Maxim gun behind stacked ingots in a wrecked steel hall',cellar:'Painting: two Red Army men at a stove in an aid post, wounded men on stretchers behind them',gone:'Painting: a fur hat on an ammunition box in the snow, a rifle leaning on the wall',
  comeH:'You come over the ice',comeP:'There is no road left into the city, only the frozen river and the back of the man in front of you. The factories on the far bank have burned for months. By first light you will have a street to hold.',
  cellarH:'Listen to them',cellarP:'First they whisper. Then they stop whispering.',
+ worksH:'Someone still has to hold the steelworks',worksP:'The furnaces went out in September. The ingots stayed, stacked chest high, and there is no better wall in the city. Snow falls through the roof on men who used to work here.',
  wallH:'“Not one step back”, it says on every corner',letter:'Здравствуй, мама. Ты за меня не волнуйся. Здесь тихо. Только холодно. Скоро буду дома.',
  shout:{machinegun:['«Пулемёт! Ложись!»','Machine gun! Get down!'],drag:['«Держись, браток! Вытащу!»','Hold on, brother! I’ll get you out!'],clear:['«Чисто! Пошли!»','Clear! Let’s go!']},
  lines:[['quietthere','Вон там. Видишь?','Over there. See him?'],['quietmove','Тихо. За мной.','Quiet. Follow me.'],['contact','Противник впереди!','Enemy ahead!'],['tank','Танк!','Tank!'],['coverme','Прикрой!','Cover me!'],['charge','В атаку! За мной!','Attack! Follow me!'],['taken','Позиция наша!','The position is ours!']],
- posters:[['p_step','Not one step back!'],['p_front','Everything for the front! Everything for victory!'],['p_city','We will not give up Stalingrad!'],['p_volga','We will hold Mother Volga!']],
+ posters:[['p_step','Not one step back!'],['p_front','Everything for the front! Everything for victory!'],['p_city','We will not give up Stalingrad!'],['p_volga','We will hold Mother Volga!'],['p_tanks','Hit the enemy tanks!'],['p_medic','Don’t leave a wounded man in battle!']],
  men:[['rifle','Rifle squad','Nine men, and the only ones who really take ground. Their submachine guns were made for rooms and stairwells, so get them close.','Hear the Mosin'],
   ['mg','Machine gun','Five men and a gun as heavy as a stove. Once it is set up, the far side of the street belongs to it.','Hear the Maxim'],
   ['at','Tank hunters','Four men, and two rifles longer than the men who carry them. They wait at the roadside for the tank to show its flank.','Hear the PTRD'],
   ['sniper','Sniper','Two men and a great deal of patience. The gunner falls first. By the time anyone looks for them, they have moved.','Hear the shot'],
   ['tank','T-34','The faster of the two tanks. It keeps its front to the danger and backs out when things go wrong.','Hear its gun']]},
 german:{lang:'de',other:'soviet',cross:'Cross to the Soviet side',
- come:'Painting: German soldiers walk in single file through a ruined courtyard',table:'',cellar:'Painting: German soldiers sit around a candle in a frozen cellar, one of them writes a letter',gone:'Painting: a steel helmet and a scarf on an ammunition box in the snow, a rifle leaning on the wall',
+ come:'Painting: German soldiers walk in single file through a ruined courtyard',table:'',works:'Painting: German soldiers with a machine gun between snowed-in goods wagons in front of the steelworks',cellar:'Painting: German soldiers sit around a candle in a frozen cellar, one of them writes a letter',gone:'Painting: a steel helmet and a scarf on an ammunition box in the snow, a rifle leaning on the wall',
  comeH:'You come in through the courtyards',comeP:'Every yard looks like the last one. The river is three streets away, they say. They said that in September, too. By first light you will have a street to hold.',
  cellarH:'Listen to them',cellarP:'The candle has to last until morning. So do they.',
- wallH:'The posters talk about trains, wool and silence',letter:'Liebe Mutter. Mach dir keine Sorgen um mich. Hier ist es ruhig. Nur kalt ist es. Bald bin ich zu Hause.',
+ worksH:'All the rails end at the steelworks',worksP:'From here you go on foot, from wagon to wagon. The chimneys look close enough to touch. Between you and them lies a mile of rails, wire and other people’s rifles.',
+ wallH:'The posters talk about horses, wool and silence',letter:'Liebe Mutter. Mach dir keine Sorgen um mich. Hier ist es ruhig. Nur kalt ist es. Bald bin ich zu Hause.',
  shout:{machinegun:['„MG! Runter!“','Machine gun! Get down!'],drag:['„Ich hab dich! Halt durch!“','I’ve got you! Hold on!'],clear:['„Sauber! Weiter!“','Clear! Keep going!']},
  lines:[['quietthere','Da vorne. Siehst du sie?','Up there. See them?'],['quietmove','Weiter. Mir nach.','Go on. Follow me.'],['contact','Feind voraus!','Enemy ahead!'],['tank','Panzer!','Tank!'],['coverme','Gebt Feuerschutz!','Cover me!'],['charge','Sprung auf! Marsch, marsch!','Up! Go, go!'],['taken','Stellung genommen!','Position taken!']],
- posters:[['g_feind','Psst! The enemy is listening'],['g_raeder','Wheels must roll for victory!'],['g_warm','Warm things for the front!'],['g_post','Write soon! The front is waiting for post']],
+ posters:[['g_feind','Psst! The enemy is listening'],['g_raeder','Wheels must roll for victory!'],['g_warm','Warm things for the front!'],['g_post','Write soon! The front is waiting for post'],['g_horse','Your horse is freezing too! Cover it up!'],['g_light','No light! The sniper is waiting']],
  men:[['rifle','Rifle squad','Nine men, and the only ones who really take ground. The machine gun talks while the others run. Then they swap.','Hear the Kar98k'],
   ['mg','Machine gun','Five men and a gun with a long view. Give it an empty street, and the street stays empty.','Hear the MG 34'],
   ['at','Tank hunters','Four men, one long rifle, and a bundle of charges for the moment when the rifle was not enough.','Hear the PzB 39'],
@@ -353,7 +362,7 @@ const hero=$('.hero');
 $$('[data-pick]').forEach(b=>b.onclick=()=>{hero.dataset.go=b.dataset.pick;setTimeout(()=>{side=b.dataset.pick;voice.pause();quiet();draw();$('#come').scrollIntoView();setTimeout(()=>delete hero.dataset.go,1200)},calm?0:450)});
 
 /* photographs and posters, large */
-const shots=[['shot_1','Past the tram, gun first'],['shot_2','Down in the snow, shooting back'],['shot_3','The wall took that one'],['shot_4','Smoke between the flats'],['shot_5','He went out for him']];
+const shots=[['shot_1','Everyone wants to walk behind the tank'],['shot_2','Then the tank was gone'],['shot_3','The wall took that one'],['shot_4','Behind the smoke, now, all of you'],['shot_5','Out of the trench'],['shot_6','Not one chimney smokes any more']];
 $('.photos').insertAdjacentHTML('beforeend',shots.map(([f,t],i)=>`<button class="photo" data-i="${i}" aria-label="Enlarge: ${t}"><img src="img/${f}.jpg" alt="" loading="lazy" width="1920" height="1080"><span>${t}</span></button>`).join(''));
 const big=$('#big');let set=shots,at=0;const show=i=>{at=(i+set.length)%set.length;const m=$('img',big);m.src=`img/${set[at][0]}.jpg`;m.alt='';$('p',big).textContent=set[at][1]};
 const open=(l,e)=>{const b=e.target.closest('[data-i]');if(b){set=l();show(+b.dataset.i);big.showModal()}};
